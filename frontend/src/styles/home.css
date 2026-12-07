@@ -1,0 +1,1182 @@
+/* Scoped under .home-root so pages do not affect each other */
+.home-root, .home-root * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.home-root {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+.home-root {
+    font-family: 'Inter', sans-serif;
+    background: #f5f7fb;
+    color: #172b4d;
+    line-height: 1.6;
+}
+.home-root {
+    --primary: #173b70;
+    --blue: #2563eb;
+    --light-blue: #eaf2ff;
+    --text: #172b4d;
+    --muted: #64748b;
+    --white: #ffffff;
+    --green: #16a34a;
+}
+.home-root a {
+    text-decoration: none;
+    color: inherit;
+}
+.home-root button, .home-root input, .home-root select, .home-root textarea {
+    font: inherit;
+}
+.home-root button {
+    cursor: pointer;
+}
+.home-root .navbar {
+    width: 100%;
+    min-height: 76px;
+    padding: 12px 7%;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.05);
+}
+.home-root .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--primary);
+}
+.home-root .logo-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--primary);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+}
+.home-root .blue {
+    color: var(--blue);
+}
+.home-root .nav-links {
+    display: flex;
+    gap: 32px;
+}
+.home-root .nav-links a {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.home-root .nav-links a:hover {
+    color: var(--blue);
+}
+.home-root .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.home-root .login-btn {
+    padding: 11px 25px;
+    border: 1px solid var(--blue);
+    background: white;
+    color: var(--blue);
+    border-radius: 8px;
+    font-weight: 700;
+}
+.home-root .login-btn:hover {
+    background: var(--blue);
+    color: white;
+}
+.home-root .menu-btn {
+    display: none;
+    border: none;
+    background: none;
+    color: var(--primary);
+    font-size: 23px;
+}
+.home-root .hero {
+    min-height: 570px;
+    padding: 85px 8%;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 40px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 30, 20, 0.82),
+            rgba(5, 30, 20, 0.45)
+        ),
+        url("/image.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.home-root .tag, .home-root .small-title {
+    display: inline-block;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+.home-root .tag {
+    background: #dceaff;
+    padding: 9px 15px;
+    border-radius: 30px;
+    margin-bottom: 23px;
+}
+.home-root .hero h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.16;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -1.5px;
+}
+.home-root .hero h1 span {
+    color: var(--blue);
+}
+.home-root .hero-content > p {
+    color: var(--muted);
+    max-width: 520px;
+    margin-top: 22px;
+    font-size: 16px;
+}
+.home-root .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+.home-root .primary-btn, .home-root .secondary-btn {
+    padding: 14px 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+.home-root .primary-btn {
+    background: var(--blue);
+    color: white;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.2);
+}
+.home-root .primary-btn:hover {
+    background: #174ac4;
+    transform: translateY(-3px);
+}
+.home-root .secondary-btn {
+    background: white;
+    border: 1px solid #d7e1ef;
+    color: var(--primary);
+}
+.home-root .secondary-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+.home-root .hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 35px;
+    color: #52647c;
+    font-size: 13px;
+    font-weight: 600;
+}
+.home-root .hero-features i {
+    color: var(--green);
+    margin-right: 5px;
+}
+.home-root .hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 330px;
+    background: radial-gradient(circle, #c8dcff, #eaf2ff 65%, transparent 70%);
+}
+.home-root .image-card {
+    background: white;
+    width: 310px;
+    padding: 38px 28px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(23, 59, 112, 0.13);
+    border: 1px solid #e5edfa;
+}
+.home-root .village-icon {
+    width: 105px;
+    height: 105px;
+    margin: auto auto 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--light-blue);
+    color: var(--blue);
+    font-size: 48px;
+}
+.home-root .image-card h3 {
+    color: var(--primary);
+    font-size: 22px;
+}
+.home-root .image-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+.home-root .mini-status {
+    margin-top: 23px;
+    background: #f0fdf4;
+    color: #15803d;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.home-root .status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #16a34a;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+.home-root .section {
+    padding: 85px 8%;
+}
+.home-root .section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+.home-root .section-heading h2 {
+    color: var(--primary);
+    font-size: clamp(25px, 3vw, 34px);
+    margin: 10px 0;
+    font-weight: 800;
+}
+.home-root .section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+.home-root .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+.home-root .service-card {
+    background: white;
+    padding: 28px 22px;
+    border-radius: 14px;
+    border: 1px solid #e9eef5;
+    transition: 0.3s;
+}
+.home-root .service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(23, 59, 112, 0.09);
+    border-color: #c8dcff;
+}
+.home-root .service-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+.home-root .blue-bg {
+    background: #eaf2ff;
+    color: #2563eb;
+}
+.home-root .green-bg {
+    background: #dcfce7;
+    color: #16a34a;
+}
+.home-root .orange-bg {
+    background: #ffedd5;
+    color: #ea580c;
+}
+.home-root .purple-bg {
+    background: #f3e8ff;
+    color: #9333ea;
+}
+.home-root .service-card h3 {
+    color: var(--primary);
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+.home-root .service-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+.home-root .complaint-section {
+    padding: 85px 8%;
+    background: #edf4ff;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+.home-root .complaint-info h2 {
+    font-size: 38px;
+    line-height: 1.25;
+    color: var(--primary);
+    margin: 14px 0;
+}
+.home-root .complaint-info > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+.home-root .info-point {
+    margin: 17px 0;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+.home-root .info-point i {
+    color: var(--green);
+    margin-right: 10px;
+}
+.home-root .complaint-card {
+    background: white;
+    padding: 32px;
+    border-radius: 17px;
+    box-shadow: 0 15px 40px rgba(23, 59, 112, 0.09);
+}
+.home-root .complaint-card h3 {
+    color: var(--primary);
+    font-size: 23px;
+}
+.home-root .complaint-card > p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 5px 0 23px;
+}
+.home-root .complaint-card form {
+    display: flex;
+    flex-direction: column;
+}
+.home-root .complaint-card label {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 13px 0 7px;
+    color: #334155;
+}
+.home-root .complaint-card input, .home-root .complaint-card select, .home-root .complaint-card textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #dce4ef;
+    background: #fbfcfe;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    color: var(--text);
+}
+.home-root .complaint-card input:focus, .home-root .complaint-card select:focus, .home-root .complaint-card textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px #2563eb18;
+}
+.home-root .complaint-card textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+.home-root .submit-btn {
+    margin-top: 22px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--blue);
+    color: white;
+    font-weight: 700;
+    transition: 0.3s;
+}
+.home-root .submit-btn:hover {
+    background: #174ac4;
+}
+.home-root #complaintMessage {
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.home-root .track-section {
+    padding: 85px 8%;
+    background: white;
+}
+.home-root .track-box {
+    max-width: 620px;
+    margin: auto;
+    display: flex;
+    gap: 12px;
+    padding: 9px;
+    background: #f5f7fb;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+}
+.home-root .track-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px;
+    font-size: 14px;
+}
+.home-root .track-box button {
+    padding: 12px 20px;
+    border: none;
+    background: var(--blue);
+    color: white;
+    border-radius: 8px;
+    font-weight: 700;
+}
+.home-root #trackResult {
+    max-width: 620px;
+    margin: 20px auto 0;
+    color: var(--primary);
+    font-size: 14px;
+}
+.home-root .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+.home-root .step-card {
+    background: white;
+    border: 1px solid #e8edf5;
+    padding: 28px 20px;
+    border-radius: 14px;
+    position: relative;
+    text-align: center;
+    transition: 0.3s;
+}
+.home-root .step-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(23, 59, 112, 0.08);
+}
+.home-root .step-number {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    color: #cbd5e1;
+    font-weight: 800;
+    font-size: 20px;
+}
+.home-root .step-card > i {
+    font-size: 32px;
+    color: var(--blue);
+    margin: 15px 0;
+}
+.home-root .step-card h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+.home-root .step-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+.home-root .about-section {
+    padding: 65px 8%;
+    background: var(--primary);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+.home-root .about-section .small-title {
+    color: #93c5fd;
+}
+.home-root .about-section h2 {
+    color: white;
+    font-size: 30px;
+    line-height: 1.35;
+    margin-top: 12px;
+}
+.home-root .about-section > p {
+    color: #dbeafe;
+    font-size: 14px;
+    line-height: 1.9;
+}
+.home-root .footer {
+    background: #102747;
+    color: #cbd5e1;
+    padding: 35px 8%;
+    text-align: center;
+}
+.home-root .footer-logo {
+    justify-content: center;
+    color: white;
+    margin-bottom: 12px;
+}
+.home-root .footer > p {
+    font-size: 13px;
+    margin: 7px 0;
+}
+.home-root .copyright {
+    color: #94a3b8;
+    margin-top: 20px !important;
+    font-size: 12px !important;
+}
+@media (max-width: 950px) {
+.home-root .navbar {
+        padding: 12px 5%;
+    }
+.home-root .nav-links {
+        gap: 15px;
+    }
+.home-root .hero, .home-root .complaint-section {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+.home-root .services-grid, .home-root .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 700px) {
+.home-root .navbar {
+        min-height: 68px;
+    }
+.home-root .logo {
+        font-size: 19px;
+    }
+.home-root .logo-icon {
+        width: 37px;
+        height: 37px;
+    }
+.home-root .menu-btn {
+        display: block;
+    }
+.home-root .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px 6%;
+        flex-direction: column;
+        gap: 18px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    }
+.home-root .nav-links.active {
+        display: flex;
+    }
+.home-root .login-btn {
+        padding: 9px 15px;
+    }
+.home-root .hero {
+        grid-template-columns: 1fr;
+        padding: 65px 6%;
+        text-align: center;
+    }
+.home-root .hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+.home-root .hero-buttons, .home-root .hero-features {
+        justify-content: center;
+    }
+.home-root .hero-image {
+        min-height: 300px;
+    }
+.home-root .section {
+        padding: 65px 6%;
+    }
+.home-root .complaint-section {
+        grid-template-columns: 1fr;
+        padding: 65px 6%;
+        gap: 35px;
+    }
+.home-root .complaint-info h2 {
+        font-size: 30px;
+    }
+.home-root .complaint-card {
+        padding: 23px;
+    }
+.home-root .track-section {
+        padding: 65px 6%;
+    }
+.home-root .about-section {
+        grid-template-columns: 1fr;
+        padding: 55px 6%;
+        gap: 20px;
+    }
+}
+@media (max-width: 450px) {
+.home-root .services-grid, .home-root .steps-grid {
+        grid-template-columns: 1fr;
+    }
+.home-root .hero h1 {
+        font-size: 39px;
+    }
+.home-root .hero-buttons {
+        flex-direction: column;
+    }
+.home-root .hero-buttons a {
+        justify-content: center;
+    }
+.home-root .track-box {
+        flex-direction: column;
+    }
+.home-root .track-box button {
+        width: 100%;
+    }
+}
+.home-root .language-switch {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: #eaf2ff;
+    border-radius: 9px;
+}
+.home-root .lang-btn {
+    border: none;
+    background: transparent;
+    color: #173b70;
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.home-root .lang-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
+}
+.home-root.telugu-mode {
+    font-family: 'Noto Sans Telugu', sans-serif;
+}
+.home-root.telugu-mode input, .home-root.telugu-mode select, .home-root.telugu-mode textarea, .home-root.telugu-mode button {
+    font-family: 'Noto Sans Telugu', sans-serif;
+}
+@media (max-width: 700px) {
+.home-root .nav-actions {
+        gap: 7px;
+    }
+.home-root .lang-btn {
+        padding: 7px 8px;
+        font-size: 11px;
+    }
+}
+.home-root .form-subtitle {
+    margin-top: 20px;
+    margin-bottom: 12px;
+    color: #173b70;
+    font-size: 16px;
+    font-weight: 700;
+}
+.home-root .photo-help {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 6px;
+    margin-bottom: 10px;
+}
+.home-root #complaintPhoto {
+    width: 100%;
+    padding: 12px;
+    border: 1px dashed #2563eb;
+    border-radius: 10px;
+    background: #f8faff;
+    cursor: pointer;
+}
+.home-root #photoPreviewContainer {
+    margin-bottom: 15px;
+}
+.home-root .dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+.home-root .stat-card, .home-root .ward-complaint-card {
+    background: #ffffff;
+    padding: 20px;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+.home-root .stat-card h3 {
+    color: #2563eb;
+    font-size: 28px;
+}
+.home-root .ward-complaint-card h3 {
+    color: #173b70;
+    margin-bottom: 12px;
+}
+.home-root .ward-complaint-card p {
+    margin: 9px 0;
+    overflow-wrap: anywhere;
+}
+.home-root .ward-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+.home-root .ward-actions button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+.home-root .ward-actions button:last-child {
+    background: #dc2626;
+}
+@media (max-width: 600px) {
+.home-root .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+}
+.home-root .site-footer { text-align: center; padding: 28px 20px; background: #102b50; color: #c7d5e7; font-size: 13px; }
+.home-root .site-footer a { color: #fff; font-weight: 600; margin: 0 6px; }
+.home-root .site-footer p + p { margin-top: 8px; }
+.home-root .tracking-card .gc-progress { margin-top: 18px; }
+.home-root #complaintMessage:empty { display: none; }
+.home-root .tracking-card { background: #fff; border: 1px solid #e5eaf2; border-radius: 14px; padding: 22px; margin-top: 22px; text-align: left; box-shadow: 0 6px 20px #173b700d; }
+.home-root .tracking-card h3 { color: #173b70; margin-bottom: 12px; }
+.home-root .tracking-card p { font-size: 14px; margin: 7px 0; color: #52647b; overflow-wrap: anywhere; }
+
+
+
+/* Rural Village Hero Theme */
+.home-root .hero h1 {
+    color: #ffffff;
+}
+
+.home-root .hero h1 span {
+    color: #b7f7c5;
+}
+
+.home-root .hero-content > p {
+    color: #f1f5f9;
+}
+
+.home-root .hero-features {
+    color: #ffffff;
+}
+
+.home-root .hero .tag {
+    background: rgba(255, 255, 255, 0.92);
+    color: #166534;
+}
+
+
+
+
+
+/* =====================================
+   RURAL INDIA - SERVICES SECTION
+===================================== */
+
+.home-root .services-grid {
+    padding: 30px;
+    border-radius: 24px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(232, 245, 233, 0.95),
+            rgba(248, 250, 245, 0.98)
+        );
+}
+
+.home-root .service-card {
+    background: #ffffff;
+    border: 1px solid #dceadd;
+    border-radius: 18px;
+    padding: 28px 22px;
+    box-shadow: 0 8px 24px rgba(25, 70, 40, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-root .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 32px rgba(25, 70, 40, 0.14);
+    border-color: #4caf50;
+}
+
+/* =====================================
+   HOW IT WORKS SECTION
+===================================== */
+
+.home-root .steps-grid {
+    padding: 35px;
+    border-radius: 24px;
+    background:
+        linear-gradient(
+            135deg,
+            #edf5ee,
+            #f7f9f2
+        );
+}
+
+.home-root .step-card {
+    background: #ffffff;
+    border: 1px solid #dceadd;
+    border-radius: 18px;
+    padding: 28px 22px;
+    box-shadow: 0 8px 24px rgba(25, 70, 40, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-root .step-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(25, 70, 40, 0.13);
+}
+
+/* Responsive spacing */
+@media (max-width: 700px) {
+    .home-root .services-grid,
+    .home-root .steps-grid {
+        padding: 16px;
+    }
+
+    .home-root .service-card,
+    .home-root .step-card {
+        padding: 22px 18px;
+    }
+}
+
+
+
+
+
+
+
+/* ==========================================
+   GRAMCONNECT - RURAL SERVICES THEME
+========================================== */
+
+.home-root .services-grid {
+    background:
+        linear-gradient(
+            rgba(244, 249, 235, 0.91),
+            rgba(244, 249, 235, 0.91)
+        ),
+        url("/image.png");
+
+    background-size: cover;
+    background-position: center;
+    border: 1px solid #e1ead8;
+    border-radius: 24px;
+    padding: 30px;
+}
+
+.home-root .service-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e0eadb;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(30, 75, 35, 0.09);
+    transition: all 0.3s ease;
+}
+
+.home-root .service-card:hover {
+    transform: translateY(-7px);
+    border-color: #438b42;
+    box-shadow: 0 14px 28px rgba(30, 75, 35, 0.16);
+}
+
+/* ==========================================
+   HOW IT WORKS - PROCESS THEME
+========================================== */
+
+.home-root .steps-grid {
+    background:
+        linear-gradient(
+            rgba(250, 248, 237, 0.94),
+            rgba(250, 248, 237, 0.94)
+        ),
+        url("/image.png");
+
+    background-size: cover;
+    background-position: center;
+    border-radius: 24px;
+    padding: 32px;
+}
+
+.home-root .step-card {
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid #e5e8d8;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(30, 75, 35, 0.08);
+    transition: all 0.3s ease;
+}
+
+.home-root .step-card:hover {
+    transform: translateY(-6px);
+    border-color: #438b42;
+    box-shadow: 0 14px 28px rgba(30, 75, 35, 0.15);
+}
+
+/* Section headings */
+.home-root .section h2 {
+    color: #174c2b;
+}
+
+@media (max-width: 700px) {
+    .home-root .services-grid,
+    .home-root .steps-grid {
+        padding: 16px;
+    }
+}
+
+
+
+
+
+
+/* =========================================
+   GRAMCONNECT - COMPLETE RURAL HOME THEME
+   Add at the VERY END of home.css
+========================================= */
+
+/* Main GramConnect green theme */
+.home-root {
+    --primary: #174c2b;
+    --blue: #237a35;
+    --light-blue: #eaf5e8;
+    --text: #243b2b;
+    --muted: #647568;
+    --green: #23833b;
+}
+
+/* HERO */
+.home-root .hero {
+    min-height: 540px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 38, 18, 0.76),
+            rgba(8, 38, 18, 0.18)
+        ),
+        url("/image.png") center/cover no-repeat;
+}
+
+.home-root .hero h1,
+.home-root .hero h1 span {
+    color: #ffffff;
+}
+
+.home-root .hero h1 span:nth-of-type(2) {
+    color: #b9f2a8;
+}
+
+.home-root .hero-content > p,
+.home-root .hero-features {
+    color: #ffffff;
+}
+
+.home-root .hero .tag {
+    background: rgba(255,255,255,0.93);
+    color: #17632c;
+}
+
+/* BUTTONS */
+.home-root .primary-btn,
+.home-root .submit-btn,
+.home-root .track-box button {
+    background: #19732d;
+    color: #ffffff;
+}
+
+.home-root .primary-btn:hover,
+.home-root .submit-btn:hover,
+.home-root .track-box button:hover {
+    background: #105c23;
+}
+
+.home-root .secondary-btn {
+    border: 1px solid #2c793d;
+    color: #185d2b;
+}
+
+/* SERVICES - FULL SECTION BACKGROUND */
+.home-root #services {
+    position: relative;
+    background:
+        linear-gradient(
+            rgba(248, 251, 240, 0.88),
+            rgba(248, 251, 240, 0.88)
+        ),
+        url("/image.png") center/cover no-repeat;
+}
+
+.home-root #services .section-heading h2,
+.home-root #how .section-heading h2 {
+    color: #174c2b;
+}
+
+.home-root #services .small-title,
+.home-root #how .small-title {
+    color: #27743a;
+}
+
+.home-root #services .services-grid {
+    background: transparent;
+    padding: 0;
+    gap: 22px;
+}
+
+.home-root #services .service-card {
+    background: rgba(255,255,255,0.96);
+    border: 1px solid #e2eadc;
+    border-radius: 18px;
+    padding: 28px 23px;
+    box-shadow: 0 8px 25px rgba(32,75,35,0.09);
+    transition: all 0.3s ease;
+}
+
+.home-root #services .service-card:hover {
+    transform: translateY(-8px);
+    border-color: #5b9c58;
+    box-shadow: 0 16px 30px rgba(32,75,35,0.15);
+}
+
+.home-root #services .service-icon {
+    border-radius: 50%;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 18px;
+}
+
+/* COMPLAINT FORM */
+.home-root .complaint-section {
+    background: #eef6e9;
+}
+
+.home-root .complaint-card {
+    border: 1px solid #dce9d6;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(28,75,36,0.12);
+}
+
+.home-root .complaint-card h3,
+.home-root .complaint-info h2 {
+    color: #174c2b;
+}
+
+.home-root .complaint-card input:focus,
+.home-root .complaint-card select:focus,
+.home-root .complaint-card textarea:focus {
+    border-color: #318447;
+    box-shadow: 0 0 0 3px rgba(49,132,71,0.12);
+}
+
+/* TRACK COMPLAINT */
+.home-root .track-section {
+    background:
+        linear-gradient(
+            rgba(241,248,236,0.94),
+            rgba(241,248,236,0.94)
+        ),
+        url("/image.png") center/cover no-repeat;
+}
+
+.home-root .track-box {
+    background: #ffffff;
+    border: 1px solid #dce9d6;
+    box-shadow: 0 8px 25px rgba(32,75,35,0.08);
+}
+
+.home-root .tracking-card {
+    border-color: #dce9d6;
+    border-radius: 18px;
+}
+
+/* HOW IT WORKS - FULL SECTION BACKGROUND */
+.home-root #how {
+    background:
+        linear-gradient(
+            rgba(250,248,237,0.91),
+            rgba(250,248,237,0.91)
+        ),
+        url("/image.png") center/cover no-repeat;
+}
+
+.home-root #how .steps-grid {
+    background: transparent;
+    padding: 0;
+    gap: 22px;
+}
+
+.home-root #how .step-card {
+    background: rgba(255,255,255,0.97);
+    border: 1px solid #e0eadb;
+    border-radius: 20px;
+    padding: 32px 22px;
+    box-shadow: 0 8px 25px rgba(32,75,35,0.09);
+    transition: all 0.3s ease;
+}
+
+.home-root #how .step-card:hover {
+    transform: translateY(-7px);
+    border-color: #5b9c58;
+    box-shadow: 0 15px 30px rgba(32,75,35,0.15);
+}
+
+.home-root #how .step-number {
+    color: #ffffff;
+    background: #207634;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    top: -15px;
+    right: 15px;
+    font-size: 14px;
+}
+
+.home-root #how .step-card > i {
+    color: #23833b;
+    font-size: 34px;
+}
+
+/* ABOUT */
+.home-root .about-section {
+    background: #174c2b;
+}
+
+.home-root .about-section .small-title {
+    color: #b9e9ae;
+}
+
+.home-root .about-section > p {
+    color: #e0eee0;
+}
+
+/* FOOTER */
+.home-root .site-footer {
+    background: #103d22;
+    color: #e0eee0;
+}
+
+.home-root .site-footer a:hover {
+    color: #a8e6a0;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .home-root #services .services-grid,
+    .home-root #how .steps-grid {
+        gap: 18px;
+    }
+
+    .home-root #services .service-card,
+    .home-root #how .step-card {
+        padding: 23px 18px;
+    }
+}

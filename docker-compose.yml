@@ -1,0 +1,12 @@
+# Optional: run MongoDB without installing it.   docker compose up -d
+services:
+  mongo:
+    image: mongo:7
+    container_name: gramconnect-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - gramconnect-data:/data/db
+volumes:
+  gramconnect-data:
