@@ -24,15 +24,28 @@ exports.setupStatus = async (req, res, next) => {
 // POST /api/auth/setup  -> one-time Super Admin creation, protected by SETUP_KEY from .env
 exports.setup = async (req, res, next) => {
   try {
-    if (await User.exists({ role: "superadmin" })) throw new AppError("Setup is already completed", 403, "SETUP_DONE");
-    const { setupKey, name, mobile, email, password } = req.body;
+    const { setupKey, name, mobile, email, password } = req.body || {};
     if (!process.env.SETUP_KEY || !setupKey || !safeEqual(setupKey, process.env.SETUP_KEY)) throw new AppError("Wrong setup key", 403, "BAD_SETUP_KEY");
-    if (!clean(name, 80)) throw new AppError("Name is required", 400, "VALIDATION");
-    if (!isMobile(mobile)) throw new AppError("Enter a valid 10-digit mobile number", 400, "VALIDATION");
-    if (email && !isEmail(email)) throw new AppError("Enter a valid email", 400, "VALIDATION");
+    if (await User.exists({ role: "superadmin" })) throw new AppError("Setup is already completed", 403, "SETUP_DONE");
+
+    const normalizedName = clean(name, 80);
+    const normalizedMobile = clean(mobile);
+    const normalizedEmail = clean(email).toLowerCase();
+
+    if (!normalizedName) throw new AppError("Name is required", 400, "VALIDATION");
+    if (!isMobile(normalizedMobile)) throw new AppError("Enter a valid 10-digit mobile number", 400, "VALIDATION");
+    if (normalizedEmail && !isEmail(normalizedEmail)) throw new AppError("Enter a valid email", 400, "VALIDATION");
     if (!isStrongPassword(password)) throw new AppError("Password needs 8+ characters with letters and numbers", 400, "VALIDATION");
 
-    await User.create({ role: "superadmin", name: clean(name, 80), mobile, email: email || undefined, password, status: "approved", approvedAt: new Date() });
+    await User.create({
+      role: "superadmin",
+      name: normalizedName,
+      mobile: normalizedMobile,
+      email: normalizedEmail || undefined,
+      password,
+      status: "approved",
+      approvedAt: new Date()
+    });
     res.status(201).json({ success: true, message: "Super Admin created" });
   } catch (e) { next(e); }
 };

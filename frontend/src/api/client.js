@@ -2,7 +2,10 @@
 // Small fetch wrapper for the GramConnect backend.
 // Each browser tab gets its own independent login session.
 
-const BASE = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
+const DEFAULT_BASE = import.meta.env.DEV
+  ? "/api"
+  : "https://gramconnect-backend-475x.onrender.com/api";
+const BASE = (import.meta.env.VITE_API_URL || DEFAULT_BASE).replace(/\/$/, "");
 
 export const FILE_BASE = BASE.startsWith("http")
   ? new URL(BASE).origin
@@ -24,10 +27,11 @@ export const setToken = (token) => {
 };
 
 export class ApiError extends Error {
-  constructor(message, status, code) {
+  constructor(message, status, code, field) {
     super(message);
     this.status = status;
     this.code = code;
+    this.field = field;
   }
 }
 
@@ -70,7 +74,8 @@ async function request(path, { method = "GET", body, form, raw } = {}) {
     throw new ApiError(
       data.message || "Request failed",
       res.status,
-      data.code || "ERROR"
+      data.code || "ERROR",
+      data.field
     );
   }
 
