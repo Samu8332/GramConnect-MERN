@@ -53,18 +53,41 @@ exports.register = async (req, res, next) => {
       districtCode: clean(b.districtCode, 30), district: clean(b.district, 80)
     };
 
-    if (b.role === "officer") {
-      if (!DEPARTMENTS.includes(b.department)) throw new AppError("Select a department", 400, "VALIDATION");
-      data.department = b.department;
-      data.designation = clean(b.designation, 80);
-    } else {
-      if (!b.mandalCode || !b.villageCode) throw new AppError("Select mandal and village", 400, "VALIDATION");
-      Object.assign(data, { mandalCode: clean(b.mandalCode, 30), mandal: clean(b.mandal, 80), villageCode: clean(b.villageCode, 30), village: clean(b.village, 80) });
-      if (b.role === "ward") {
-        if (!clean(b.wardNumber, 10)) throw new AppError("Ward number is required", 400, "VALIDATION");
-        data.wardNumber = clean(b.wardNumber, 10);
-      }
+    
+if (b.role === "officer") {
+  if (!b.mandalCode || !b.mandal) {
+    throw new AppError("Select your mandal", 400, "VALIDATION");
+  }
+
+  if (!DEPARTMENTS.includes(b.department)) {
+    throw new AppError("Select a department", 400, "VALIDATION");
+  }
+
+  data.mandalCode = clean(b.mandalCode, 30);
+  data.mandal = clean(b.mandal, 80);
+  data.department = b.department;
+  data.designation = clean(b.designation, 80);
+} else {
+  if (!b.mandalCode || !b.villageCode) {
+    throw new AppError("Select mandal and village", 400, "VALIDATION");
+  }
+
+  Object.assign(data, {
+    mandalCode: clean(b.mandalCode, 30),
+    mandal: clean(b.mandal, 80),
+    villageCode: clean(b.villageCode, 30),
+    village: clean(b.village, 80)
+  });
+
+  if (b.role === "ward") {
+    if (!clean(b.wardNumber, 10)) {
+      throw new AppError("Ward number is required", 400, "VALIDATION");
     }
+
+    data.wardNumber = clean(b.wardNumber, 10);
+  }
+}
+
 
     await User.create(data);
     res.status(201).json({ success: true, message: "Registered. You can login after the Super Admin approves your account." });

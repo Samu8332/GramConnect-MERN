@@ -128,19 +128,39 @@ function applyAction(complaint, actionName, payload, user, now = new Date()) {
 }
 
 // MongoDB filter: complaints a staff member may see
+
 function scopeFilter(user) {
   switch (user.role) {
-    case "superadmin": return {};
-    case "ward": return { villageCode: user.villageCode, wardNumber: String(user.wardNumber).trim() };
+    case "superadmin":
+      return {};
+
+    case "ward":
+      return {
+        districtCode: user.districtCode,
+        mandalCode: user.mandalCode,
+        villageCode: user.villageCode,
+        wardNumber: String(user.wardNumber).trim()
+      };
+
     case "panchayat":
-  return {
-    districtCode: user.districtCode,
-    mandalCode: user.mandalCode,
-    status: { $in: PANCHAYAT_VISIBLE }
-  };
-    case "officer": return { departmentName: user.department, districtCode: user.districtCode, status: { $in: DEPARTMENT_VISIBLE } };
-    default: return { _id: null };
+      return {
+        districtCode: user.districtCode,
+        mandalCode: user.mandalCode,
+        status: { $in: PANCHAYAT_VISIBLE }
+      };
+
+    case "officer":
+      return {
+        districtCode: user.districtCode,
+        mandalCode: user.mandalCode,
+        departmentName: user.department,
+        status: { $in: DEPARTMENT_VISIBLE }
+      };
+
+    default:
+      return { _id: null };
   }
 }
+
 
 module.exports = { ACTIONS, applyAction, scopeFilter, DEPARTMENTS, CATEGORIES, CATEGORY_DEPARTMENT, STATUSES, PANCHAYAT_VISIBLE, DEPARTMENT_VISIBLE };
